@@ -1,0 +1,11 @@
+{
+  "name": "cafe-origen-analitica",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Motor de analítica de ventas de Café Origen. Semana 1, días 1 y 2.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/reporte.js",
+    "test": "node src/verificar.js"
+  }
+}
