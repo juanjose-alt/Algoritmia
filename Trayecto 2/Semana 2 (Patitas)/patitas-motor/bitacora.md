@@ -63,3 +63,58 @@ También tiene tiempo constante porque guardamos una referencia a la cola. Esto 
 - aArreglo() = O(n)
 
 Estas dos operaciones tienen complejidad lineal porque necesitan pasar por cada uno de los nodos de la lista para leer sus datos o procesarlos. Por eso, mientras más nodos tenga la lista, más tiempo tardará el recorrido.
+
+
+RETO 5: 
+
+Cola (Queue) basada en nodos y comparación con arreglos
+
+A. Diagrama de la cola (frente y final)
+
+Primero agregamos a Lola, después a Toby y por último a Mía. Como una cola funciona con el principio FIFO (el primero en entrar es el primero en salir), Lola queda al frente y Mía al final.
+
+Estado inicial:
+
+frente -> [Lola] ---> [Toby] ---> [Mía] <- final
+
+Después de ejecutar desencolar(), Lola sale de la cola y el frente pasa a ser Toby.
+
+Estado después de desencolar():
+
+frente -> [Toby] ---> [Mía] <- final
+
+B. Análisis de complejidad temporal (Big O)
+
+Cola basada en nodos:
+
+- encolar(dato) = O(1)
+
+Agregar un elemento a la cola es rápido porque tenemos una referencia directa al último nodo (final). Así no necesitamos recorrer todos los elementos para agregar uno nuevo.
+
+- desencolar() = O(1)
+
+Para sacar un elemento, simplemente actualizamos la referencia frente para que apunte al siguiente nodo. No necesitamos mover los demás elementos.
+
+Arreglo tradicional (push y shift):
+
+- push(dato) = O(1) amortizado.
+
+Permite agregar elementos al final del arreglo de forma rápida, aunque en algunos casos necesita reorganizar su espacio en memoria.
+
+- shift() = O(n)
+
+Esta operación es más lenta porque al eliminar el primer elemento, todos los demás tienen que desplazarse una posición hacia la izquierda para ocupar su lugar.
+
+Por ejemplo, si tenemos 100.000 elementos, el arreglo debe reorganizar una gran cantidad de posiciones cada vez que eliminamos el primero.
+
+C. Resultados de rendimiento (100.000 turnos)
+
+Al comparar las dos formas de trabajar con una cola, podemos notar una diferencia importante:
+
+- Cola con nodos: tarda aproximadamente entre 5 y 15 milisegundos, por lo que su ejecución es bastante rápida. Esto se debe a que solo necesita actualizar algunas referencias entre los nodos.
+
+- Arreglo con shift(): tarda mucho más tiempo, incluso puede llegar a varios segundos, dependiendo del equipo. Esto ocurre porque cada vez que se elimina un elemento, los demás deben desplazarse.
+
+Conclusión:
+
+La cola basada en nodos resulta más eficiente cuando necesitamos agregar y eliminar muchos elementos constantemente. Aunque los arreglos también permiten trabajar como una cola, utilizar shift() puede afectar bastante el rendimiento cuando tenemos una gran cantidad de datos.
