@@ -118,3 +118,83 @@ Al comparar las dos formas de trabajar con una cola, podemos notar una diferenci
 Conclusión:
 
 La cola basada en nodos resulta más eficiente cuando necesitamos agregar y eliminar muchos elementos constantemente. Aunque los arreglos también permiten trabajar como una cola, utilizar shift() puede afectar bastante el rendimiento cuando tenemos una gran cantidad de datos.
+
+
+RETO 7: 
+
+Pila (Stack) y sistema de deshacer / rehacer (Undo/Redo)
+
+A. ¿Por qué utilizar una pila?
+
+Para este ejercicio decidimos crear una clase Pila reutilizando la clase Nodo que ya habíamos trabajado anteriormente. También podemos aprovechar la lista enlazada, haciendo que las operaciones se realicen siempre al inicio.
+
+La ventaja de utilizar una pila es que podemos agregar y quitar elementos desde el mismo extremo, llamado tope.
+
+Tanto apilar() como desapilar() tienen una complejidad O(1), ya que no necesitamos recorrer todos los elementos para realizar estas operaciones.
+
+B. Registro de los 8 pasos en las pilas
+
+Estado inicial:
+
+Pila Deshacer: [ ]
+Pila Rehacer: [ ]
+
+1. Agregar A:
+
+Se agrega la primera acción a la pila de deshacer.
+
+Pila Deshacer: [Agregar A]
+Pila Rehacer: [ ]
+
+2. Agregar B:
+
+Se agrega una nueva acción. Como las pilas funcionan con el principio LIFO (el último en entrar es el primero en salir), B queda en la parte superior.
+
+Pila Deshacer: [Agregar B, Agregar A]
+Pila Rehacer: [ ]
+
+3. Eliminar A:
+
+Registramos la acción de eliminar A en la pila de deshacer.
+
+Pila Deshacer: [Eliminar A, Agregar B, Agregar A]
+Pila Rehacer: [ ]
+
+4. Deshacer:
+
+Se revierte la última acción, que fue eliminar A. Por lo tanto, A vuelve a aparecer y la acción pasa a la pila de rehacer.
+
+Pila Deshacer: [Agregar B, Agregar A]
+Pila Rehacer: [Eliminar A]
+
+5. Deshacer:
+
+Ahora se revierte la acción de agregar B. Esto significa que B se elimina y la acción se guarda en la pila de rehacer.
+
+Pila Deshacer: [Agregar A]
+Pila Rehacer: [Agregar B, Eliminar A]
+
+6. Rehacer:
+
+Volvemos a ejecutar la última acción que se había deshecho, que fue agregar B.
+
+Pila Deshacer: [Agregar B, Agregar A]
+Pila Rehacer: [Eliminar A]
+
+7. Agregar C:
+
+Se agrega una nueva acción. En este caso, la pila de rehacer se limpia porque al realizar una acción nueva ya no tiene sentido conservar las acciones anteriores que se podían rehacer.
+
+Pila Deshacer: [Agregar C, Agregar B, Agregar A]
+Pila Rehacer: [ ]
+
+8. Rehacer:
+
+Intentamos ejecutar rehacer, pero la pila está vacía. Por lo tanto, no ocurre nada y el programa continúa funcionando normalmente.
+
+Pila Deshacer: [Agregar C, Agregar B, Agregar A]
+Pila Rehacer: [ ]
+
+Conclusión:
+
+Con este ejercicio entendí mejor cómo funcionan las pilas y cómo se pueden utilizar en situaciones reales, como cuando queremos deshacer o rehacer una acción. Lo importante es que las últimas acciones realizadas son las primeras que podemos revertir, siguiendo el principio LIFO.
