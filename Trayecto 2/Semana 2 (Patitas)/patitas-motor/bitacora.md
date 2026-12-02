@@ -198,3 +198,61 @@ Pila Rehacer: [ ]
 Conclusión:
 
 Con este ejercicio entendí mejor cómo funcionan las pilas y cómo se pueden utilizar en situaciones reales, como cuando queremos deshacer o rehacer una acción. Lo importante es que las últimas acciones realizadas son las primeras que podemos revertir, siguiendo el principio LIFO.
+
+
+RETO 9: 
+
+Funciones recursivas y árboles anidados (Catálogo de servicios)
+
+A. Diseño de las funciones recursivas
+
+1. contarServicios(categoria)
+
+Esta función sirve para contar todos los servicios que hay dentro de una categoría, incluyendo los que están en sus subcategorías.
+
+- Caso base: Si la categoría no tiene más subcategorías, simplemente contamos cuántos servicios tiene en su arreglo servicios y devolvemos ese número.
+- Reducción: Revisamos los servicios de la categoría actual y después llamamos nuevamente a la función para revisar cada una de sus subcategorías.
+- Combinación: Sumamos los servicios de la categoría actual con los resultados que obtenemos de las subcategorías.
+
+2. listarCatalogo(categoria, nivel)
+
+Esta función permite mostrar el catálogo completo en la consola, organizando las categorías según su nivel dentro del árbol.
+
+- Caso base: Cuando una categoría ya no tiene más subcategorías, se muestran sus servicios y termina el recorrido de esa rama.
+- Reducción: Primero mostramos el nombre y los servicios de la categoría actual. Después recorremos sus subcategorías llamando nuevamente a la función y aumentando el nivel en 1.
+- Combinación: En este caso no necesitamos sumar ni devolver resultados. La función simplemente se encarga de mostrar la información ordenada en la consola.
+
+3. profundidad(categoria)
+
+Esta función nos permite conocer qué tan profundo es el árbol de categorías.
+
+- Caso base: Si una categoría no tiene subcategorías, su profundidad es 1 porque solo estamos contando el nivel actual.
+- Reducción: Llamamos nuevamente a la función para conocer la profundidad de cada una de las subcategorías.
+- Combinación: Comparamos los resultados y tomamos el valor más alto. Después le sumamos 1 para contar también la categoría actual.
+
+B. Ejemplo del recorrido recursivo de contarServicios() en la categoría "Cirugías"
+
+Para entender mejor cómo funciona la recursividad, vamos a revisar la categoría Cirugías, que tiene dos subcategorías:
+
+- Esterilización: tiene 2 servicios (Gata y Perra).
+- Limpieza dental: tiene 1 servicio (Con anestesia).
+
+En total esperamos obtener 3 servicios.
+
+Recorrido paso a paso:
+
+1. Primero llamamos a contarServicios(Cirugías). Esta categoría no tiene servicios propios, así que empezamos a revisar sus subcategorías.
+
+2. La primera subcategoría es Esterilización, por lo que se ejecuta contarServicios(Esterilización). Esta categoría tiene 2 servicios y no tiene más subcategorías, así que devuelve 2.
+
+3. Regresamos a Cirugías y guardamos ese resultado. Ahora llevamos un total de 2 servicios.
+
+4. Después pasamos a la siguiente subcategoría, Limpieza dental. Se ejecuta contarServicios(Limpieza dental), que encuentra 1 servicio y lo devuelve.
+
+5. Volvemos nuevamente a Cirugías y sumamos el resultado anterior con este nuevo valor. Ahora tenemos 2 + 1 = 3 servicios.
+
+6. Como ya recorrimos todas las subcategorías, la función termina y devuelve 3.
+
+Conclusión:
+
+Con este ejercicio pude entender mejor cómo funciona la recursividad cuando trabajamos con estructuras de tipo árbol. La función se llama a sí misma para recorrer las diferentes categorías y subcategorías hasta llegar a las que ya no tienen más elementos. Después, los resultados se van devolviendo y combinando hasta completar el recorrido.
