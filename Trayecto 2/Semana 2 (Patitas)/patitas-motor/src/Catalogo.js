@@ -120,9 +120,91 @@ console.log("\n=== PRUEBAS TRAS AGREGAR 'Oftalmología' (Nivel 4) ===");
 console.log(`Nuevo total de servicios: ${contarServicios(catalogo)}`); // Debe dar 10
 console.log(`Nueva profundidad del catálogo: ${profundidad(catalogo)}`); // Debe dar 4
 
+// 1. buscarServicio(categoria, nombre): Devuelve el objeto servicio o null (con parada temprana)
+function buscarServicio(categoria, nombre) {
+  // Buscar en los servicios propios de la categoría actual
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre.toLowerCase() === nombre.toLowerCase()) {
+      return servicio;
+    }
+  }
+
+  // Buscar recursivamente en las subcategorías
+  for (const sub of categoria.subcategorias) {
+    const encontrado = buscarServicio(sub, nombre);
+    if (encontrado !== null) {
+      return encontrado; // Retorno temprano al hallar el resultado
+    }
+  }
+
+  return null;
+}
+
+// 2. rutaDeServicio(categoria, nombre): Devuelve un arreglo con la ruta o null
+function rutaDeServicio(categoria, nombre) {
+  // Verificar si el servicio está en esta categoría
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre.toLowerCase() === nombre.toLowerCase()) {
+      return [categoria.nombre, servicio.nombre];
+    }
+  }
+
+  // Buscar en las subcategorías
+  for (const sub of categoria.subcategorias) {
+    const rutaHija = rutaDeServicio(sub, nombre);
+    if (rutaHija !== null) {
+      // Si se encontró en una subcategoría, anteponemos el nombre actual
+      return [categoria.nombre, ...rutaHija];
+    }
+  }
+
+  return null;
+}
+
+// Función auxiliar para sumar precios recursivamente sin aplicar descuentos intermedios
+function sumarPrecios(categoria) {
+  let suma = 0;
+  for (const servicio of categoria.servicios) {
+    suma += servicio.precio;
+  }
+  for (const sub of categoria.subcategorias) {
+    suma += sumarPrecios(sub);
+  }
+  return suma;
+}
+
+// 3. precioPaquete(categoria): Suma todo y aplica el 10% de descuento solo una vez al final
+function precioPaquete(categoria) {
+  const totalBruto = sumarPrecios(categoria);
+  const descuento = totalBruto * 0.10;
+  return totalBruto - descuento;
+}
+
+// 4. serviciosEnRango(categoria, min, max): Devuelve todos los servicios dentro del rango de precios
+function serviciosEnRango(categoria, min, max) {
+  let resultados = [];
+
+  for (const servicio of categoria.servicios) {
+    if (servicio.precio >= min && servicio.precio <= max) {
+      resultados.push({ ...servicio, categoria: categoria.nombre });
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    resultados = resultados.concat(serviciosEnRango(sub, min, max));
+  }
+
+  return resultados;
+}
+
+// Exportar todas las funciones y el catálogo
 module.exports = {
   catalogo,
   contarServicios,
   listarCatalogo,
-  profundidad
+  profundidad,
+  buscarServicio,
+  rutaDeServicio,
+  precioPaquete,
+  serviciosEnRango
 };

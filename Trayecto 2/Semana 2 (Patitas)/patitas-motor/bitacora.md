@@ -256,3 +256,39 @@ Recorrido paso a paso:
 Conclusión:
 
 Con este ejercicio pude entender mejor cómo funciona la recursividad cuando trabajamos con estructuras de tipo árbol. La función se llama a sí misma para recorrer las diferentes categorías y subcategorías hasta llegar a las que ya no tienen más elementos. Después, los resultados se van devolviendo y combinando hasta completar el recorrido.
+
+RETO 10:
+
+Búsquedas recursivas, rutas y paquetes con descuento
+
+Análisis del error más común: aplicar el descuento en cada llamada recursiva.
+
+¿Cuál es el problema?
+
+Un error que podemos cometer al crear la función precioPaquete(categoria) es aplicar el descuento del 10% dentro de cada llamada recursiva que suma los precios de las subcategorías.
+
+El problema es que cada vez que la función se llama a sí misma, volvería a aplicar el descuento. Esto haría que el precio fuera disminuyendo más de lo debido, dependiendo de cuántos niveles tenga el árbol.
+
+Ejemplo con la categoría "Cirugías":
+
+El precio total de los servicios es de $780.000.
+
+Cálculo correcto:
+
+Primero sumamos todos los precios y al final aplicamos el descuento del 10%.
+
+$780.000 - 10% = $702.000.
+
+Cálculo incorrecto:
+
+Si aplicamos el descuento en cada nivel del árbol, estaríamos descontando varias veces sobre el mismo precio. Esto provocaría que el valor final fuera mucho menor al que realmente debería ser.
+
+¿Cómo podemos solucionarlo?
+
+Lo mejor es separar el proceso en dos partes:
+
+1. Crear una función auxiliar recursiva que se encargue únicamente de recorrer las categorías y sumar todos los precios, sin aplicar ningún descuento.
+
+2. Después, la función principal recibe el total obtenido y aplica el 10% de descuento una sola vez.
+
+De esta manera evitamos que el descuento se repita durante el recorrido y nos aseguramos de obtener el precio correcto del paquete.
