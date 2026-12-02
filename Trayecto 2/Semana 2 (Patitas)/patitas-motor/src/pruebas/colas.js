@@ -1,5 +1,4 @@
-
-const Cola = require('../Cola');
+const Cola = require('../estructuras/Cola');
 
 console.log("=== PRUEBAS DE LA COLA (PATITAS) ===");
 
@@ -55,4 +54,3 @@ for (let i = 0; i < CANTIDAD; i++) {
 }
 console.timeEnd("Tiempo Array con shift()");
 
-console.log("=== FIN DE PRUEBAS ===");

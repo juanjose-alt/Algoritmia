@@ -1,13 +1,9 @@
-// pruebas/editor.js
-
-const Editor = require('../src/Editor');
+const Editor = require('../dominio/Editor');
 
 console.log("=== PRUEBAS DEL SISTEMA DE DESHACER Y REHACER (EDITOR) ===");
 
 const editor = new Editor();
 
-// Secuencia solicitada:
-// 1. Agregar A, 2. Agregar B, 3. Eliminar A, 4. Deshacer, 5. Deshacer, 6. Rehacer, 7. Agregar C, 8. Rehacer
 
 console.log("\n1. Agregar A (Mascota: 'A', Motivo: 'Vacunación')");
 editor.agregar("A", { motivo: "Vacunación" });

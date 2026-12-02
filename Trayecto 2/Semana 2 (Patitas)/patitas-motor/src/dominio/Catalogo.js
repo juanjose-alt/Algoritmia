@@ -1,4 +1,3 @@
-
 const catalogo = {
   nombre: "Patitas",
   servicios: [],

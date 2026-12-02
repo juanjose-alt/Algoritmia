@@ -1,6 +1,4 @@
-// pruebas/lista-recursiva.js
-
-const ListaEnlazada = require('../ListaEnlazada');
+const ListaEnlazada = require('../estructuras/ListaEnlazada');
 
 console.log("=== PRUEBAS DE MÉTODOS RECURSIVOS EN LISTA ENLAZADA ===");
 
@@ -41,4 +39,3 @@ try {
   console.error(error.message);
 }
 
-console.log("=== FIN DE PRUEBAS ===");

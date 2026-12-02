@@ -1,5 +1,3 @@
-// src/ListaEnlazada.js
-
 const Nodo = require('./Nodo');
 
 class ListaEnlazada {

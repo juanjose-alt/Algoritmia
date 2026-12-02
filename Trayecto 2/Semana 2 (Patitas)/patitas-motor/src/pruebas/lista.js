@@ -1,6 +1,4 @@
-// pruebas/lista.js
-
-const ListaEnlazada = require('../ListaEnlazada');
+const ListaEnlazada = require('../estructuras/ListaEnlazada');
 
 console.log("=== INICIO DE PRUEBAS: LISTA ENLAZADA ===");
 
@@ -47,5 +45,3 @@ lista6.agregarAlFinal({ motivo: "Atención 2" });
 lista6.agregarAlFinal({ motivo: "Atención 3 (más reciente)" });
 console.log("Caso 6 (Final con varios nodos):", lista6.aArreglo());
 console.log("  -> Tamaño:", lista6.obtenerTamanio());
-
-console.log("=== FIN DE PRUEBAS EXITOSO ===");

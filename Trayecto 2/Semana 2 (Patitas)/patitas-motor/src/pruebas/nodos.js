@@ -1,6 +1,4 @@
-// pruebas/nodos.js
-
-const Nodo = require('../Nodo');
+const Nodo = require('../estructuras/Nodo');
 
 // 1. Atenciones médicas para Lola (gata de 4 años)
 const atencion1 = {

@@ -4,7 +4,7 @@ const {
   rutaDeServicio,
   precioPaquete,
   serviciosEnRango
-} = require('../Catalogo');
+} = require('../dominio/Catalogo');
 
 console.log("=== PRUEBAS DE BÚSQUEDAS, RUTAS Y PAQUETES ===");
 
@@ -33,5 +33,3 @@ const enRango = serviciosEnRango(catalogo, 80000, 150000);
 enRango.forEach(s => {
   console.log(`- ${s.nombre}: $${s.precio.toLocaleString()} (${s.categoria})`);
 });
-
-console.log("=== FIN DE PRUEBAS ===");

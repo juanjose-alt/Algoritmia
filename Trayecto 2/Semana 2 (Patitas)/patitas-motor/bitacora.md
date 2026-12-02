@@ -356,3 +356,28 @@ Conclusión:
 Con este reto entendí que la recursividad puede facilitar algunas operaciones, pero también tiene sus limitaciones. No siempre es la mejor opción, especialmente cuando trabajamos con estructuras que pueden crecer bastante.
 
 Por eso, es importante analizar no solo cuánto tiempo tarda una operación, sino también cuánta memoria necesita para ejecutarse.
+
+
+RETO 12: Cierre y resumen del Proyecto Patitas v1.0
+
+Resumen de estructuras y decisiones por MiniReto / Módulo
+
+1. Reto 1 (Nodos base): Aprendimos a trabajar con nodos utilizando objetos y referencias directas. Esto nos permitió guardar la información de cada atención médica y conectarla con el siguiente elemento sin depender de las posiciones de un arreglo.
+
+2. Reto 2 (Lista enlazada con cola): Implementamos una lista enlazada utilizando las referencias cabeza y cola. Gracias a esto podemos agregar elementos tanto al inicio como al final sin tener que recorrer toda la lista.
+
+3. Reto 3 (Cola - FIFO): Creamos una cola basada en nodos para organizar los turnos de los pacientes. Esta implementación evita utilizar shift() en los arreglos, que puede ser más lento cuando tenemos muchos elementos.
+
+4. Reto 4 (Pila y editor Undo/Redo): Utilizamos dos pilas para implementar las funciones de deshacer y rehacer. Esto nos permitió entender cómo funciona el principio LIFO y cómo podemos utilizarlo para guardar y recuperar acciones anteriores.
+
+5. Retos 5 y 6 (Catálogo y recursividad): Trabajamos con funciones recursivas para recorrer categorías y subcategorías dentro del catálogo de servicios. También aprendimos a calcular rutas, contar servicios y aplicar descuentos a los paquetes sin repetir el descuento en cada llamada recursiva.
+
+6. Reto 7 (Recursividad en listas y memoria): Aprendimos que la recursividad tiene límites, especialmente cuando trabajamos con listas muy grandes. Al probar con 100.000 nodos encontramos el error Stack Overflow. Por eso decidimos utilizar ciclos iterativos para operaciones como búsqueda, conteo y cálculo de costos, dejando la recursividad para casos donde realmente resulta útil.
+
+7. Lanzamiento v1.0: Finalmente organizamos el proyecto por módulos, separando las estructuras de datos en la carpeta src/estructuras/ y la lógica del sistema en src/dominio/. También agregamos demo.js para mostrar el funcionamiento del proyecto y pruebas automatizadas en pruebas/todo.js.
+
+Reflexión final:
+
+Durante el desarrollo de este proyecto pudimos poner en práctica diferentes estructuras de datos y entender cómo se utilizan en situaciones reales. También aprendimos que no se trata solamente de hacer que el código funcione, sino de pensar en qué estructura es más conveniente según el problema y el rendimiento que necesitamos.
+
+Fue un proceso que nos ayudó a comprender mejor las listas enlazadas, las colas, las pilas, la recursividad y el manejo de memoria en JavaScript.
