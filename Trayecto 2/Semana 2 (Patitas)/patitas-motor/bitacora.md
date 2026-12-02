@@ -292,3 +292,67 @@ Lo mejor es separar el proceso en dos partes:
 2. Después, la función principal recibe el total obtenido y aplica el 10% de descuento una sola vez.
 
 De esta manera evitamos que el descuento se repita durante el recorrido y nos aseguramos de obtener el precio correcto del paquete.
+
+RETO 11: 
+
+Operaciones recursivas en listas enlazadas y análisis de memoria
+
+A. ¿Cómo funciona imprimirAlReves sin utilizar estructuras auxiliares?
+
+La recursividad nos permite recorrer la lista hasta llegar al último nodo sin necesidad de utilizar arreglos o pilas adicionales.
+
+Esto funciona porque JavaScript va guardando cada llamada de la función en la memoria, específicamente en el Call Stack (pila de llamadas).
+
+Cuando llegamos al final de la lista, es decir, cuando el nodo es null, la función deja de llamarse a sí misma y empieza a regresar.
+
+Como la impresión del dato se hace después de la llamada recursiva, los elementos se van mostrando desde el último nodo hasta el primero.
+
+De esta manera podemos imprimir la lista al revés sin tener que crear otra estructura para guardar los datos.
+
+B. Experimento con 100.000 atenciones (tamanioRecursivo)
+
+¿Qué sucede?
+
+Al ejecutar tamanioRecursivo() con una lista de 100.000 nodos, Node.js muestra el siguiente error:
+
+RangeError: Maximum call stack size exceeded.
+
+¿Por qué ocurre?
+
+Esto pasa porque cada vez que una función se llama a sí misma, JavaScript guarda información de esa llamada en el Call Stack para poder continuar cuando termine la siguiente ejecución.
+
+El problema es que, al tener 100.000 nodos, se generan demasiadas llamadas recursivas y se supera el límite de memoria que permite el motor de JavaScript para la pila de llamadas.
+
+A esto se le conoce como Stack Overflow o desbordamiento de pila.
+
+C. Comparación entre operaciones iterativas y recursivas
+
+Tamaño / Conteo:
+- Iterativo: tiempo O(n) y espacio O(1).
+- Recursivo: tiempo O(n) y espacio O(n).
+
+Costo total:
+- Iterativo: tiempo O(n) y espacio O(1).
+- Recursivo: tiempo O(n) y espacio O(n).
+
+Búsqueda:
+- Iterativo: tiempo O(n) y espacio O(1).
+- Recursivo: tiempo O(n) y espacio O(n).
+
+Imprimir al revés:
+- Iterativo (utilizando una pila auxiliar): tiempo O(n) y espacio O(n).
+- Recursivo: tiempo O(n) y espacio O(n).
+
+D. Decisión y justificación
+
+Para las operaciones de tamaño, costo total y búsqueda decidimos utilizar la versión iterativa. Aunque la recursividad también funciona, la versión iterativa consume menos memoria porque solamente necesita recorrer la lista con un ciclo while.
+
+Esto es importante porque una lista puede llegar a tener muchos nodos y no queremos que el programa falle por superar el límite de llamadas recursivas.
+
+Para imprimir la lista al revés podemos mantener la versión recursiva, ya que permite recorrer los nodos y mostrarlos en orden inverso de una manera sencilla. También existe la opción de utilizar una pila auxiliar para conseguir el mismo resultado.
+
+Conclusión:
+
+Con este reto entendí que la recursividad puede facilitar algunas operaciones, pero también tiene sus limitaciones. No siempre es la mejor opción, especialmente cuando trabajamos con estructuras que pueden crecer bastante.
+
+Por eso, es importante analizar no solo cuánto tiempo tarda una operación, sino también cuánta memoria necesita para ejecutarse.
